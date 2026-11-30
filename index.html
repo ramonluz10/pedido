@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0;min-height:100vh}</style>
+</head>
+<body>
+<title>Do Fiu Fiu ao Pra Sempre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* uma cena por vez, centralizada: a sirene da DP vira luz de romance */
+:root{color-scheme:dark;--bg:#120a24;--card:#22143d;--fg:#fff3f6;--soft:#d3bfdd;--rose:#ff5c8a;--blue:#5b8cff;--gold:#ffd27a;--ink:#2a0616;
+--display:'Cormorant Garamond',Georgia,serif;--body:'Nunito',system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);text-align:center;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60vmax 50vmax at 0 0,var(--blue),transparent 70%),radial-gradient(60vmax 50vmax at 100% 100%,var(--rose),transparent 70%);opacity:.22;animation:siren 5s ease-in-out infinite alternate}
+body.love .glow{background:radial-gradient(80vmax 70vmax at 50% 100%,var(--rose),transparent 70%);opacity:.4}
+@keyframes siren{to{opacity:.38}}
+main{position:relative;max-width:520px;margin:0 auto;padding-block:28px 48px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section{display:flex;flex-direction:column;align-items:center;gap:18px;animation:in .6s ease}
+@keyframes in{from{transform:translateY(18px);opacity:.2}}
+h1,h2{font-family:var(--display);font-style:italic;font-weight:700;line-height:1.1;margin:8px 0 0;text-wrap:balance}
+h1{font-size:2.9rem}h2{font-size:2.2rem}p{margin:0}
+.soft{color:var(--soft)}.tag{color:var(--gold);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+button{font:800 1rem var(--body);cursor:pointer;border-radius:999px;border:2px solid var(--rose);background:transparent;color:var(--fg);padding:13px 24px;transition:transform .15s}
+button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.main{background:var(--rose);color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:12px;width:100%}
+.heart{font-size:5rem;line-height:1;color:var(--rose);animation:beat 1.2s infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.box{background:var(--card);border-radius:20px;padding:20px;width:100%;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.ev{border-radius:18px;min-height:130px;border:2px dashed var(--gold);padding:12px;line-height:1.35;overflow-wrap:anywhere}
+.ev.on{background:var(--card);border:2px solid var(--rose);font-weight:400}
+.letter{font:italic 500 1.5rem/1.45 var(--display);display:flex;flex-direction:column;gap:16px}
+.letter p{animation:in .9s ease}
+#hold{width:170px;height:170px;border-radius:50%;font-size:1.1rem;user-select:none;-webkit-user-select:none;touch-action:none;background:conic-gradient(var(--rose) var(--p,0%),var(--card) 0)}
+.fly{position:fixed;pointer-events:none;color:var(--rose);animation:fly 3s linear forwards;z-index:5}
+@keyframes fly{to{transform:translateY(-105vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fly{display:none}}
+</style>
+<div class="glow"></div>
+<main id="app"></main>
+<script>
+const app=document.getElementById('app');
+let ac;
+function fiufiu(){try{
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ const t=ac.currentTime;
+ [[0,[[0,900],[.28,2100]]],[.45,[[0,900],[.22,1900],[.5,800]]]].forEach(([s,pts])=>{
+  const o=ac.createOscillator(),g=ac.createGain(),a=t+s,end=pts[pts.length-1][0];
+  o.frequency.setValueAtTime(pts[0][1],a);
+  pts.slice(1).forEach(([d,f])=>o.frequency.exponentialRampToValueAtTime(f,a+d));
+  g.gain.setValueAtTime(.001,a);g.gain.exponentialRampToValueAtTime(.25,a+.05);
+  g.gain.setValueAtTime(.25,a+end-.06);g.gain.exponentialRampToValueAtTime(.001,a+end);
+  o.connect(g).connect(ac.destination);o.start(a);o.stop(a+end);
+ });
+}catch(e){}}
+function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fly';h.textContent='♥';
+ h.style.cssText=`left:${Math.random()*95}%;bottom:-40px;font-size:${14+Math.random()*30}px;animation-delay:${Math.random()*1.5}s`;
+ document.body.appendChild(h);setTimeout(()=>h.remove(),5000)}}
+const $=s=>app.querySelector(s);
+function show(html){app.innerHTML='<section>'+html+'</section>';scrollTo(0,0)}
+function btn(label,fn,cls='main'){const b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=fn;return b}
+function next(label,fn){$('section').appendChild(btn(label,fn))}
+
+function capa(){show(`<div class="heart">♥</div><p class="tag">Chamado urgente da DP</p><h1>Você está sendo intimada</h1><p class="soft">Motivo: roubar um coração e não devolver.<br>Aumente o volume antes de continuar.</p>`);next('Me entregar',inicio)}
+
+function inicio(){show(`<p class="tag">Capítulo 1 · One State</p><h2>Tudo começou numa DP</h2><p>No meio de tanta coisa acontecendo na cidade, eu vi você. E não consegui ficar calado.</p><p class="soft">Aperta aí pra lembrar:</p>`);
+ let done=false;
+ const b=btn('Ouvir o fiu fiu',()=>{fiufiu();hearts(10);if(done)return;done=true;
+  const p=document.createElement('p');p.className='box';p.textContent='Foi só um fiu fiu. Mal sabia eu que ele ia me levar até a mulher mais incrível que eu já conheci.';$('section').appendChild(p);next('Continuar',()=>pergunta(0))},'');
+ $('section').appendChild(b)}
+
+const qs=[
+ ['O que você pensou quando ouviu meu fiu fiu?',[['"Que abusado!"','Abusado, sim. Arrependido, nunca.'],['"Gostei..."','Eu sabia que aquele assobio tinha talento.'],['"Quem é esse?"','Era só o cara que ia se apaixonar por você.']]],
+ ['Qual é a pena para quem rouba meu coração?',[['Um beijo','Pena aceita. Pode começar a pagar.'],['Mil beijos','A justiça foi feita, e eu agradeço.'],['Ficar comigo','Essa é exatamente a que eu ia pedir.']]],
+ ['Quem pensa mais no outro?',[['Eu','Pode até tentar, mas a disputa é séria.'],['Você','Culpado. Penso em você o tempo todo.'],['Os dois','Então a gente já está no caminho certo.']]]];
+function pergunta(i){const [q,os]=qs[i];show(`<p class="tag">Interrogatório · ${i+1} de ${qs.length}</p><h2>${q}</h2><div class="stack"></div>`);
+ os.forEach(([t,r])=>$('.stack').appendChild(btn(t,()=>{show(`<div class="heart">♥</div><h2>${r}</h2>`);hearts(8);next('Continuar',i+1<qs.length?()=>pergunta(i+1):provas)},'')))}
+
+function provas(){const l=['Depois que a gente começou a conversar, eu descobri que você é incrível.','Uma mensagem sua muda o meu dia inteiro.','Com você, o tempo passa sem eu perceber.','Eu entrei pra jogar e acabei encontrando algo de verdade.','Quando penso no futuro, você está nele.','Eu quero te fazer sorrir todos os dias que eu puder.'];
+ show(`<p class="tag">Capítulo 2 · As provas</p><h2>6 provas de que me apaixonei</h2><p class="soft" id="c">Toque em cada uma. Faltam 6.</p><div class="grid"></div>`);
+ let n=0;l.forEach((t,i)=>{const b=btn('Prova '+(i+1),()=>{if(b.classList.contains('on'))return;b.textContent=t;b.classList.add('on');fiufiu();hearts(4);n++;
+  $('#c').textContent=n<6?'Faltam '+(6-n)+'.':'Todas as provas confirmadas. Sou culpado.';if(n==6)next('Ler minha confissão',carta)},'ev');$('.grid').appendChild(b)})}
+
+function carta(){document.body.classList.add('love');
+ const l=['Meu amor,','Eu poderia dizer que foi por acaso: uma DP, um fiu fiu e uma conversa. Mas o que veio depois não parece acaso nenhum.','Quanto mais eu conversava com você, mais eu queria ficar. Fui descobrindo quem você é e entendi que você é incrível, de um jeito que eu não esperava encontrar.','Hoje você é o pensamento que me faz sorrir do nada, a notificação que eu mais quero ver e a pessoa com quem eu quero dividir as alegrias e os dias difíceis.','Não prometo ser perfeito. Prometo ser sincero, cuidar de você, te ouvir, te respeitar e te escolher todos os dias.','Porque eu não quero só um momento com você. Eu quero passar o resto da minha vida ao seu lado.','Com todo o meu coração,<br>Ramon'];
+ show(`<p class="tag">Capítulo 3 · A confissão</p><div class="letter"></div>`);
+ let i=0;const add=()=>{const p=document.createElement('p');p.innerHTML=l[i++];$('.letter').appendChild(p);hearts(2)};add();
+ const b=btn('Continuar lendo',()=>{add();if(i==l.length){b.remove();next('Tem mais uma coisa...',segura)}else b.scrollIntoView({block:'nearest',behavior:'smooth'})});$('section').appendChild(b)}
+
+function segura(){show(`<h2>Segure o meu coração</h2><p class="soft">Mantenha o dedo no botão até ele encher. Cuida bem dele.</p><button id="hold">Segurar ♥</button>`);
+ const b=$('#hold');let p=0,t;
+ const go=e=>{e.preventDefault();clearInterval(t);t=setInterval(()=>{p+=2;b.style.setProperty('--p',p+'%');if(p>=100){clearInterval(t);fiufiu();hearts(25);pedido()}},50)};
+ const stop=()=>{clearInterval(t);if(p<100){p=0;b.style.setProperty('--p','0%')}};
+ b.onpointerdown=go;b.onpointerup=b.onpointerleave=b.onpointercancel=stop;
+ b.onkeydown=e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat)go(e)};b.onkeyup=stop;b.oncontextmenu=e=>e.preventDefault()}
+
+function pedido(){show(`<div class="heart">♥</div><p class="tag">A pergunta mais importante</p><h1>Quer namorar comigo?</h1><p class="soft" id="m">Do fiu fiu ao pra sempre. O que você me diz?</p><div class="stack"></div>`);
+ const sim=btn('SIM, eu quero!',aceito);const r=['Pensa com carinho... meu coração está na sua mão.','Prometo muito amor, atenção e fiu fiu exclusivo.','Sem pressa. Eu espero a sua resposta, porque você vale a pena.'];let k=0;
+ $('.stack').append(sim,btn('Deixa eu pensar',()=>{$('#m').textContent=r[Math.min(k++,2)];sim.style.fontSize=Math.min(1+k*.2,1.6)+'rem';hearts(5)},''))}
+
+function aceito(){fiufiu();hearts(60);const d=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+ show(`<div class="heart">♥</div><p class="tag">Caso encerrado</p><h1>Ela disse SIM!</h1><div class="box"><p><b>Sentença:</b> prisão perpétua no meu coração, com direito a beijos, carinho e muito amor.</p><p class="soft">Namorando desde ${d}</p></div><p>Você acaba de me fazer o homem mais feliz de todas as cidades, dentro e fora do jogo. Eu te quero hoje, amanhã e sempre.</p><p class="tag">Tira um print e manda pro Ramon</p>`);
+ next('Mais corações',()=>{fiufiu();hearts(40)});setInterval(()=>hearts(3),1500)}
+capa();
+</script>
+</body>
+</html>
